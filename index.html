@@ -399,6 +399,23 @@ html[dir=ltr] .scroll-bar{transform-origin:left center}
 .motion .pkg.pop.in .ribbon{animation:shine 1.6s ease 1s 1 both}
 @keyframes shine{to{background-position:-50% 0}}
 @media (prefers-reduced-motion:reduce){.scroll-bar{display:none}}
+
+/* Quick lead form in the hero: name + phone only, so mobile visitors can leave details without scrolling to the bottom. */
+.qform{margin-top:34px;max-width:620px;background:rgba(255,255,255,.06);border:1px solid rgba(124,236,255,.35);border-radius:20px;padding:18px 18px 16px}
+.qform .q-offer{margin:0 0 4px;font:700 19px/1.4 Rubik,sans-serif;color:#fff}
+.qform .q-sub{margin:0 0 14px;font:400 14px/1.45 Heebo,sans-serif;color:var(--mut)}
+.qform .q-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+.qform input[type=text],.qform input[type=tel]{min-height:54px;padding:0 14px;border-radius:12px;border:1px solid #dfe3eb;background:#fff;color:#080d19;font:400 16px Heebo,sans-serif;width:100%}
+.qform input[type=tel]{text-align:right}
+.qform input::placeholder{color:#687080}
+.qform .btn{min-height:54px;padding:8px 22px;font-size:18px}
+.qform .btn:disabled{opacity:.6;cursor:progress}
+.qform .status{color:#fff}
+.qform .status.err{color:#ffb4ab}
+.qform .q-done{display:flex;align-items:center;gap:12px;font:500 17px/1.45 Rubik,sans-serif;color:#fff}
+.qform .q-done svg{color:#38e0a0;flex:none}
+.hero .cta-row.after-q{margin-top:16px}
+@media (max-width:600px){.hero .lead-sm{display:none}.qform{margin-top:26px;padding:16px 14px 14px}.qform .q-row{grid-template-columns:1fr}.qform .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -432,8 +449,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h1><span data-en="A landing page for your business,">דף נחיתה לעסק,</span> <span class="cy-t" data-en="with an AI chatbot that answers every inquiry">עם צ'אטבוט AI שעונה לכל פנייה</span></h1>
     <p class="lead" data-en="Every inquiry that isn't answered right away is a customer lost to a competitor. With us, the chat answers every visitor within seconds, even at night, collects their details and passes them on to you. No inquiry gets lost.">כל פנייה שלא נענית מיד היא לקוח שהלך למתחרה. אצלנו הצ'אט עונה לכל גולש תוך שניות, גם בלילה, אוסף את הפרטים ומעביר אותם אליך. שום פנייה לא הולכת לאיבוד.</p>
     <p class="lead-sm" data-en="A professional landing page designed for your brand + an AI agent that answers every inquiry, collects details and books meetings 24/7 (in the full plan).">עיצוב דף נחיתה מקצועי ומותאם למותג שלך + סוכן AI שעונה לכל פנייה, אוסף פרטים ומתאם פגישות 24/7 (בחבילה המלאה).</p>
-    <div class="cta-row">
-      <a class="btn cy" href="#quote"><span data-en="I want a landing page with a chatbot">אני רוצה דף נחיתה עם צ'אטבוט</span><span class="ar" aria-hidden="true">←</span></a>
+    <form class="qform" id="qform" novalidate aria-label="השארת פרטים מהירה">
+      <p class="q-offer" data-en="Get a first sketch of your landing page, free, within 48 hours">קבלו סקיצה ראשונה של דף הנחיתה שלכם, חינם, תוך 48 שעות</p>
+      <p class="q-sub" data-en="No commitment. Just a name and phone, and I'll call you back.">בלי התחייבות. רק שם וטלפון, ואני חוזר אליכם.</p>
+      <div class="q-row">
+        <input type="text" name="name" autocomplete="name" placeholder="השם שלך" data-en-ph="Your name" aria-label="שם" required>
+        <input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="טלפון" data-en-ph="Phone" aria-label="טלפון" required>
+        <button class="btn cy" type="submit"><span data-en="Call me back">חזרו אליי</span><span class="ar" aria-hidden="true">←</span></button>
+      </div>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
+      <p class="status" id="qstatus" role="status" aria-live="polite"></p>
+    </form>
+    <div class="cta-row after-q">
       <a class="btn dark" href="#demo"><span data-en="Try the chat yourself">נסו את הצ'אט בעצמכם</span><span class="ar" aria-hidden="true">←</span></a>
     </div>
   </div>
@@ -598,7 +625,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h3 data-en="Leave your details and I'll get back to you soon!">מלאו פרטים ואצור איתכם קשר בהקדם!</h3>
     <div class="row">
       <label class="f"><span data-en="Full name">שם מלא</span><input type="text" name="name" autocomplete="name" placeholder="השם שלך" data-en-ph="Your name"></label>
-      <label class="f"><span data-en="Business name">שם העסק</span><input type="text" name="business" autocomplete="organization" placeholder="איך קוראים לעסק?" data-en-ph="What's the business called?"></label>
+      <label class="f"><span data-en="Business name (optional)">שם העסק (לא חובה)</span><input type="text" name="business" autocomplete="organization" placeholder="איך קוראים לעסק?" data-en-ph="What's the business called?"></label>
     </div>
     <div class="row">
       <label class="f"><span data-en="Phone">טלפון</span><input type="tel" name="phone" autocomplete="tel" dir="ltr" placeholder="מספר הטלפון שלך" data-en-ph="Your phone number"></label>
@@ -749,7 +776,7 @@ function sendForm(e){
   btn.disabled = true; setStatus(m.sending, false);
   fetch(LEAD_ENDPOINT, { method: "POST", body: data })
     .then(function(r){ return r.json(); })
-    .then(function(d){ if(!d || d.ok !== true) throw new Error("rejected"); showDone(); })
+    .then(function(d){ if(!d || d.ok !== true) throw new Error("rejected"); track("lead_form_submit", { form_location: "bottom" }); showDone(); })
     .catch(function(){ btn.disabled = false; setStatus(m.fail, true); });
 }
 document.addEventListener("click", function(e){
@@ -761,6 +788,42 @@ document.addEventListener("click", function(e){
   else if(el.hasAttribute("data-pick")){ var r = document.querySelector('#form input[name="pkg"][value="'+el.getAttribute("data-pick")+'"]'); if(r) r.checked = true; }
 });
 document.getElementById("form").addEventListener("submit", sendForm);
+/* Conversion signals for Google Tag Manager: every lead and every WhatsApp / phone click is pushed to dataLayer,
+   so they can be counted as conversions (events: lead_form_submit, whatsapp_click, phone_click). */
+window.dataLayer = window.dataLayer || [];
+function track(ev, extra){ try{ var o = { event: ev }; for(var k in extra) o[k] = extra[k]; window.dataLayer.push(o); }catch(x){} }
+document.addEventListener("click", function(e){
+  var a = e.target.closest && e.target.closest("a[href]"); if(!a) return;
+  var h = a.getAttribute("href") || "";
+  if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)) track("whatsapp_click", { link_location: a.className || "link" });
+  else if(/^tel:/.test(h)) track("phone_click", { link_location: a.className || "link" });
+}, true);
+/* Quick hero form: name + phone, same backend as the main form. On success the main form also shows its
+   thank-you state (#form .done), so existing conversion triggers keep working. */
+(function(){
+  var q = document.getElementById("qform"); if(!q) return;
+  q.addEventListener("submit", function(e){
+    e.preventDefault();
+    var m = MSG[lang], el = q.elements, btn = q.querySelector("button[type=submit]"), st = document.getElementById("qstatus");
+    if(el._honey.value) return;
+    var name = el.name.value.trim(), phone = el.phone.value.trim();
+    if(!name || !phone){ st.textContent = lang === "en" ? "Please fill in your name and phone." : "נא למלא שם וטלפון."; st.className = "status err"; return; }
+    var data = new URLSearchParams();
+    data.append("name", name); data.append("business", ""); data.append("phone", phone); data.append("email", "");
+    data.append("package", lang === "en" ? "Quick form (top of page)" : "טופס מהיר (ראש הדף)"); data.append("page", location.origin + location.pathname + "#top-form");
+    btn.disabled = true; st.textContent = m.sending; st.className = "status";
+    fetch(LEAD_ENDPOINT, { method: "POST", body: data })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(!d || d.ok !== true) throw new Error("rejected");
+        track("lead_form_submit", { form_location: "hero" });
+        q.innerHTML = '<div class="q-done" role="status"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+esc(m.okT)+' '+esc(m.okP)+'</span></div>';
+        showDone();
+      })
+      .catch(function(){ btn.disabled = false; st.textContent = m.fail; st.className = "status err"; });
+  });
+})();
+
 document.addEventListener("submit", function(e){ if(!e.target.classList.contains("chat-form")) return; e.preventDefault(); activeBox = e.target.closest(".chat-body"); var inp = e.target.querySelector(".chat-in"); var v = inp.value; inp.value = ""; ask(v); });
 /* Floating chat launcher: the same conversation, reachable from anywhere on the page. */
 var pop = document.getElementById("chatPop"), launcher = document.getElementById("chatLaunch"), teaser = document.getElementById("chatTeaser");
