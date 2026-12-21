@@ -1,4 +1,4 @@
-// AthenaAI chat proxy (Cloudflare Worker).
+// AthenAI chat proxy (Cloudflare Worker).
 // The landing page sends the conversation here; this worker adds the business knowledge,
 // calls the Claude API with the secret key, and returns the reply. The key never reaches the browser.
 import Anthropic from "@anthropic-ai/sdk";
