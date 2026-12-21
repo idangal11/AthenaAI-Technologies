@@ -1,5 +1,5 @@
 /**
- * AthenaAI lead backend (Google Apps Script, bound to a Google Sheet).
+ * AthenAI lead backend (Google Apps Script, bound to a Google Sheet).
  *
  * Every form submission is (1) saved as a row in the "לידים" sheet and
  * (2) emailed to the business owner from the owner's own Google account.
@@ -10,7 +10,7 @@
 
 // Leave empty to notify the account that owns this script. Set to send elsewhere.
 var NOTIFY_EMAIL = '';
-var BUSINESS_NAME = 'AthenaAI Technologies';
+var BUSINESS_NAME = 'AthenAI Technologies';
 var SHEET_NAME = 'לידים';
 var HEADERS = ['תאריך', 'שם', 'שם העסק', 'טלפון', 'דוא״ל', 'מתעניין/ת ב', 'עמוד'];
 
