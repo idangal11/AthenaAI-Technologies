@@ -340,6 +340,12 @@ fieldset{border:0;padding:0;margin:31px 0 0;display:grid;grid-template-columns:1
 @media (max-width:600px){.ftr-in{font-size:16px;padding-bottom:96px}}
 .wa-float{position:fixed;bottom:20px;inset-inline-start:20px;z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;font-size:34px;text-decoration:none;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .15s ease}
 .wa-float:hover{transform:scale(1.07)}
+.wa-float{width:auto;padding:0 22px 0 18px;border-radius:100px;display:inline-flex;align-items:center;gap:10px;font-size:30px;animation:waPulse 2.4s ease-out 3s 4}
+.wa-float span{font:700 17px Rubik,sans-serif}
+@keyframes waPulse{0%{box-shadow:0 12px 30px -8px rgba(0,0,0,.6),0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 12px 30px -8px rgba(0,0,0,.6),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 12px 30px -8px rgba(0,0,0,.6),0 0 0 0 rgba(37,211,102,0)}}
+.btn.wa{background:#25d366;color:#05301a;font-weight:700}
+.btn.wa i{font-size:26px}
+@media (max-width:600px){.wa-float{width:58px;padding:0;justify-content:center}.wa-float span{display:none}}
 .chat-launch{position:fixed;bottom:20px;inset-inline-end:20px;z-index:31;min-height:58px;padding:0 22px 0 18px;border-radius:100px;border:0;display:inline-flex;align-items:center;gap:10px;background:var(--cy);color:var(--navy);font:700 16px Rubik,sans-serif;cursor:pointer;box-shadow:0 12px 30px -8px rgba(0,0,0,.6),0 0 0 6px rgba(128,240,255,.15);transition:transform .15s ease}
 .chat-launch:hover{transform:translateY(-2px)}
 .chat-launch.open{background:#19294c;color:#fff}
@@ -365,7 +371,7 @@ fieldset{border:0;padding:0;margin:31px 0 0;display:grid;grid-template-columns:1
 }
 
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.msg,.dots i{animation:none}html{scroll-behavior:auto}.btn,.wa-float,.chat-launch{transition:none}.chat-teaser{animation:none}}
+@media (prefers-reduced-motion:reduce){.msg,.dots i{animation:none}html{scroll-behavior:auto}.btn,.wa-float,.chat-launch{transition:none}.wa-float{animation:none}.chat-teaser{animation:none}}
 
 /* scroll motion (only when JS adds .motion; nothing hides without it) */
 .scroll-bar{position:fixed;top:0;inset-inline:0;height:3px;z-index:40;background:var(--grad);transform-origin:right center;transform:scaleX(0);pointer-events:none}
@@ -501,6 +507,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="status" id="qstatus" role="status" aria-live="polite"></p>
     </form>
     <div class="cta-row after-q">
+      <a class="btn wa" href="https://wa.me/972524268076?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A6%27%D7%90%D7%98%D7%91%D7%95%D7%98%20%D7%9C%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-en="Message me on WhatsApp">כתבו לי בוואטסאפ</span></a>
       <a class="btn dark" href="#demo"><span data-en="Try the chat yourself">נסו את הצ'אט בעצמכם</span><span class="ar" aria-hidden="true">←</span></a>
     </div>
   </div>
@@ -582,11 +589,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h3 data-en="Leave your details and I'll get back to you soon!">מלאו פרטים ואצור איתכם קשר בהקדם!</h3>
     <div class="row">
       <label class="f"><span data-en="Full name">שם מלא</span><input type="text" name="name" autocomplete="name" placeholder="השם שלך" data-en-ph="Your name"></label>
-      <label class="f"><span data-en="Business name (optional)">שם העסק (לא חובה)</span><input type="text" name="business" autocomplete="organization" placeholder="איך קוראים לעסק?" data-en-ph="What's the business called?"></label>
-    </div>
-    <div class="row">
-      <label class="f"><span data-en="Phone">טלפון</span><input type="tel" name="phone" autocomplete="tel" dir="ltr" placeholder="מספר הטלפון שלך" data-en-ph="Your phone number"></label>
-      <label class="f"><span data-en="Email">דוא״ל</span><input type="email" name="email" autocomplete="email" dir="ltr" placeholder="name@company.com"></label>
+      <label class="f"><span data-en="Phone">טלפון</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="מספר הטלפון שלך" data-en-ph="Your phone number"></label>
     </div>
     <fieldset>
       <legend data-en="What are you interested in?">במה אתה מתעניין?</legend>
@@ -615,7 +618,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div class="chat-teaser" id="chatTeaser" hidden><span data-en="Hi! Questions about a chatbot for your site? Ask me">היי! שאלה על צ'אטבוט לאתר? שאלו אותי</span><button type="button" class="teaser-x" aria-label="סגירה">✕</button></div>
 <button type="button" class="chat-launch" id="chatLaunch" aria-controls="chatPop" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4V5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/></svg><span data-en="Ask the AI">שאלו את ה-AI</span></button>
-<a class="wa-float" href="https://wa.me/972524268076" target="_blank" rel="noopener" aria-label="דברו איתנו בוואטסאפ"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+<a class="wa-float" href="https://wa.me/972524268076?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A6%27%D7%90%D7%98%D7%91%D7%95%D7%98%20%D7%9C%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener" aria-label="דברו איתנו בוואטסאפ"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-en="WhatsApp">וואטסאפ</span></a>
 
 <script>
 var WA = "972524268076";
@@ -711,8 +714,8 @@ function setLang(l){
 /* Lead backend: Google Apps Script web app (see lead-backend/Code.gs). Saves the lead to a Google Sheet and emails the owner. */
 var LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbyeWjgWJj2WjuvwAUGXWPC5WScvYsfdPjKma7GmBhAJwsepgV5Hn9V8MaSbr8QRqBPt9g/exec";
 var MSG = {
-  he: { need: "נא למלא שם וטלפון או דוא״ל כדי שנוכל לחזור אליכם.", sending: "שולח...", okT: "הפרטים התקבלו, תודה!", okP: "אחזור אליכם בהקדם לתיאום שיחת ייעוץ.", fail: "השליחה לא הצליחה. אפשר להתקשר ל-052-426-8076 או לכתוב ל-idangal2426@gmail.com." },
-  en: { need: "Please fill in your name and a phone or email so we can get back to you.", sending: "Sending...", okT: "Got your details, thank you!", okP: "I'll get back to you soon to set up a consultation call.", fail: "Sending failed. You can call 052-426-8076 or write to idangal2426@gmail.com." }
+  he: { need: "נא למלא שם וטלפון כדי שנוכל לחזור אליכם.", sending: "שולח...", okT: "הפרטים התקבלו, תודה!", okP: "אחזור אליכם בהקדם לתיאום שיחת ייעוץ.", fail: "השליחה לא הצליחה. אפשר להתקשר ל-052-426-8076 או לכתוב ל-idangal2426@gmail.com." },
+  en: { need: "Please fill in your name and phone so we can get back to you.", sending: "Sending...", okT: "Got your details, thank you!", okP: "I'll get back to you soon to set up a consultation call.", fail: "Sending failed. You can call 052-426-8076 or write to idangal2426@gmail.com." }
 };
 var PKG = { chatbot: "צ'אטבוט AI לאתר קיים", page: "דף נחיתה מעוצב", bot: "דף נחיתה + צ'אטבוט AI", agent: "דף נחיתה + פתרון AI עסקי מתקדם", unsure: "עדיין לא בטוח/ה" };
 function setStatus(text, err){ var st = document.getElementById("status"); st.textContent = text; st.className = "status" + (err ? " err" : ""); }
@@ -724,10 +727,10 @@ function sendForm(e){
   e.preventDefault();
   var f = document.getElementById("form"), m = MSG[lang], el = f.elements, btn = document.getElementById("send");
   if(el._honey.value) return;
-  var name = el.name.value.trim(), phone = el.phone.value.trim(), email = el.email.value.trim();
+  var name = el.name.value.trim(), phone = el.phone.value.trim(), email = el.email ? el.email.value.trim() : "";
   if(!name || (!phone && !email)){ setStatus(m.need, true); return; }
   var data = new URLSearchParams();
-  data.append("name", name); data.append("business", el.business.value.trim()); data.append("phone", phone); data.append("email", email);
+  data.append("name", name); data.append("business", el.business ? el.business.value.trim() : ""); data.append("phone", phone); data.append("email", email);
   data.append("package", PKG[el.pkg.value] || ""); data.append("page", location.origin + location.pathname);
   btn.disabled = true; setStatus(m.sending, false);
   fetch(LEAD_ENDPOINT, { method: "POST", body: data })
