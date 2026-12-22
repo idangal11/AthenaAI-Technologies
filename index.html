@@ -424,6 +424,33 @@ html[dir=ltr] .scroll-bar{transform-origin:left center}
 @media (max-width:600px){.hero .lead-sm{display:none}.qform{margin-top:26px;padding:16px 14px 14px}.qform .q-row{grid-template-columns:1fr}.qform .btn{width:100%}}
 </style>
 <link rel="stylesheet" href="/assets/theme-light.css">
+<style>
+/* homepage: live chat in the hero, illustration beside "why", design examples */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:56px;align-items:center;min-height:0;padding-block:64px 72px}
+.hero-copy{width:auto;padding-block:0}
+.hero .chat{min-height:580px;width:100%}
+.hero #chat{padding:22px 24px}
+.why .wrap{align-items:center}
+.why-art{direction:ltr;background:var(--acc-soft);border-radius:20px;overflow:hidden;padding-top:36px}
+.why-art img{display:block;width:130%;max-width:none;height:auto;margin:-11% 0 -16.2%}
+.work-sec{padding-block:100px 90px}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:48px}
+.work{margin:0}
+.work-img{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(16,25,54,.08)}
+.work-img img{display:block;width:100%;height:auto}
+.work figcaption{margin-top:14px;text-align:center;font:700 19px/1.45 Rubik,sans-serif;color:var(--navy)}
+.work-sec .after{margin-top:44px}
+@media (max-width:1000px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:40px 56px}
+  .hero .chat{min-height:0}
+  .hero #chat{padding:18px}
+  .why-art{width:100%;max-width:560px;margin-inline:auto}
+  .work-sec{padding-block:72px 64px}
+}
+@media (max-width:700px){
+  .works{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:36px}
+}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -469,10 +496,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </form>
     <div class="cta-row after-q">
       <a class="btn wa" href="https://wa.me/972524268076?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%93%D7%A3%20%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-en="Message me on WhatsApp">כתבו לי בוואטסאפ</span></a>
-      <a class="btn dark" href="#demo"><span data-en="Try the chat yourself">נסו את הצ'אט בעצמכם</span><span class="ar" aria-hidden="true">←</span></a>
     </div>
   </div>
-  <img class="hero-art" src="assets/hero.webp" width="1772" height="1496" alt="בעל עסק מחייך מול הטלפון, עם התראה: פנייה חדשה נקלטה, פגישה נקבעה למחר ב-10:00, וזמינות 24/7" data-en-alt="A smiling business owner looking at his phone, with a notification: new inquiry received, meeting booked for tomorrow at 10:00, available 24/7" fetchpriority="high">
+  <div class="chat" id="demo">
+    <div class="chat-head"><div><b data-en="Digital secretary">מזכירה דיגיטלית</b><small data-en="●  Live AI, try it">●  AI חי, נסו אותו</small></div><span class="tag" dir="ltr">ATHENAI / WORKSPACE</span></div>
+    <div id="chat" class="chat-body"></div>
+  </div>
 </div></section>
 
 <section id="why" class="why"><div class="wrap">
@@ -491,10 +520,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <a class="btn dark" href="#packages" data-en="Discover the full solution">גלו את הפתרון המלא</a>
   </div>
-  <div class="chat" id="demo">
-    <div class="chat-head"><div><b data-en="Digital secretary">מזכירה דיגיטלית</b><small data-en="●  Live AI, try it">●  AI חי, נסו אותו</small></div><span class="tag" dir="ltr">ATHENAI / WORKSPACE</span></div>
-    <div id="chat" class="chat-body"></div>
+  <div class="why-art"><img src="assets/hero.webp" width="1772" height="1496" alt="בעל עסק מחייך מול הטלפון, עם התראה: פנייה חדשה נקלטה, פגישה נקבעה למחר ב-10:00, וזמינות 24/7" data-en-alt="A smiling business owner looking at his phone, with a notification: new inquiry received, meeting booked for tomorrow at 10:00, available 24/7" loading="lazy"></div>
+</div></section>
+
+<section id="work" class="work-sec"><div class="wrap">
+  <div class="head"><h2 data-en="Page design examples">דוגמאות לעיצוב דפים</h2><p class="pk-sub" data-en="Designs by Esti Avitan, our UX/UI designer. Every business gets its own look.">עיצובים של אסתי אביטן, מעצבת ה-UX/UI שלנו. לכל עסק שפה עיצובית משלו.</p></div>
+  <div class="works">
+    <figure class="work"><div class="work-img"><img src="assets/work/interior-design.webp" width="1000" height="1060" alt="עיצוב דף למעצבת פנים: תמונת חלל גדולה ושלבי עבודה" data-en-alt="Page design for an interior designer: large room photo and work steps" loading="lazy"></div><figcaption data-en="Interior design">עיצוב פנים</figcaption></figure>
+    <figure class="work"><div class="work-img"><img src="assets/work/it-security.webp" width="1000" height="1060" alt="עיצוב דף נחיתה לשירותי מחשוב: מחשב נייד עם מגן וכרטיסי בעיות נפוצות" data-en-alt="Landing page design for IT services: a laptop with a shield and common-problem cards" loading="lazy"></div><figcaption data-en="IT services for businesses">שירותי מחשוב לעסקים</figcaption></figure>
+    <figure class="work"><div class="work-img"><img src="assets/work/mortgage.webp" width="1000" height="1060" alt="עיצוב דף תדמית לייעוץ משכנתאות: כרטיסי שירותים עם תמונות" data-en-alt="Page design for mortgage consulting: service cards with photos" loading="lazy"></div><figcaption data-en="Mortgage consulting">ייעוץ משכנתאות</figcaption></figure>
   </div>
+  <div class="after"><a class="btn grad" href="#top"><span data-en="I want a free sketch too">גם אני רוצה סקיצה חינם</span><span class="ar" aria-hidden="true">←</span></a></div>
 </div></section>
 
 <section id="compare" class="compare"><div class="wrap">
@@ -890,11 +926,11 @@ try{ if(localStorage.getItem("athena-lang")==="en") setLang("en"); }catch(x){}
   q(".lead").forEach(function(el){ el.style.setProperty("--d", ".45s"); });
   q(".lead-sm").forEach(function(el){ el.style.setProperty("--d", ".55s"); });
   q(".cta-row").forEach(function(el){ el.style.setProperty("--d", ".65s"); });
-  q(".hero-art").forEach(function(el){ el.classList.add("rv", "rv-side"); el.style.setProperty("--d", ".2s"); });
+  q(".why-art").forEach(function(el){ el.classList.add("rv", "rv-side"); el.style.setProperty("--d", ".2s"); });
   q("#demo, .form").forEach(function(el){ el.classList.add("rv", "rv-side"); });
   q(".cmp-wrap").forEach(function(el){ el.classList.add("rv"); });
   /* staggered groups */
-  [".gives li", ".steps li", ".pkgs .pkg", ".cmp tbody tr", ".faq details", ".revs figure"].forEach(function(sel){
+  [".gives li", ".steps li", ".pkgs .pkg", ".cmp tbody tr", ".faq details", ".revs figure", ".works .work"].forEach(function(sel){
     q(sel).forEach(function(el, i){ el.classList.add("rv"); el.style.setProperty("--d", (i * 0.12) + "s"); });
   });
   /* counters */
