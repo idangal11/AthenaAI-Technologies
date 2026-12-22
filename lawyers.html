@@ -24,7 +24,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&family=Heebo:wght@400;500;600;700&family=Inter:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css">
 <style>
@@ -399,43 +399,6 @@ html[dir=ltr] .scroll-bar{transform-origin:left center}
 .back{font:400 14px/1.45 Heebo,sans-serif;color:var(--mut);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .back:hover{color:var(--cy)}
 @media (max-width:600px){.back{display:none}}
-.ex-sec{background:var(--navy);padding-block:110px 40px}
-.exs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;margin-top:64px}
-.ex{margin:0;position:relative}
-.badge{position:absolute;top:-15px;inset-inline-start:20px;z-index:3;background:#ffd166;color:#1a1200;font:700 14px/1.45 Rubik,sans-serif;padding:5px 14px;border-radius:100px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.ex figcaption{margin-top:18px}
-.ex figcaption b{display:block;font:700 20px/1.45 Rubik,sans-serif}
-.ex figcaption span{display:block;font:400 16px/1.45 Rubik,sans-serif;color:var(--soft)}
-.ex-note{margin-top:34px;text-align:center;font:400 14px/1.45 Rubik,sans-serif;color:var(--mut)}
-.mock{border-radius:16px;overflow:hidden;border:1px solid #354a70;box-shadow:0 16px 56px rgba(0,0,0,.35);background:#1b2540}
-.mock-bar{display:flex;align-items:center;gap:6px;padding:10px 14px}
-.mock-bar i{width:10px;height:10px;border-radius:50%;background:#3c4f65}
-.mock-bar span{flex:1;margin-inline-start:10px;background:#0e1630;color:#8794ad;border-radius:100px;padding:3px 12px;font:400 11.5px Inter,sans-serif;text-align:left}
-.mock-site{position:relative;min-height:400px;padding:18px 24px 120px}
-.m-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;font:700 15px/1.3 'Frank Ruhl Libre',Rubik,serif}
-.m-nav small{font:400 11px Heebo,sans-serif;opacity:.75}
-.m-h{margin-top:34px;font:700 clamp(22px,2.2vw,30px)/1.3 'Frank Ruhl Libre',Rubik,serif;max-width:420px}
-.m-p{margin-top:10px;font:400 14px/1.5 Heebo,sans-serif;max-width:400px;opacity:.85}
-.m-btn{display:inline-block;margin-top:18px;padding:9px 20px;border-radius:6px;font:600 14px Heebo,sans-serif}
-.m-trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.m-trust span{font:500 12px Heebo,sans-serif;padding:4px 10px;border-radius:100px}
-.m-chat{position:absolute;bottom:14px;inset-inline-end:14px;width:min(260px,72%);background:#fff;color:#111;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.35);padding:10px;display:flex;flex-direction:column;gap:6px;font:400 12.5px/1.4 Heebo,sans-serif}
-.m-chat b{font:700 11px Heebo,sans-serif;color:#5b6680}
-.m-chat p{padding:6px 10px;border-radius:10px;max-width:92%}
-.m-chat .bt{align-self:flex-end;background:#eef1f6}
-.m-chat .us{align-self:flex-start;color:#fff}
-.m1 .mock-site{background:linear-gradient(160deg,#171a21 0%,#0f1115 100%);color:#f3efe6}
-.m1 .m-nav{border-bottom:1px solid rgba(201,163,90,.35);color:#c9a35a}
-.m1 .m-btn{background:#c9a35a;color:#14110a}
-.m1 .m-trust span{border:1px solid rgba(201,163,90,.5);color:#e8d9b5}
-.m1 .m-chat .us{background:#8a6d33}
-.m2 .mock-site{background:#f6f8fb;color:#0f1e3a}
-.m2 .m-nav{border-bottom:1px solid #dbe2ee;color:#0f1e3a}
-.m2 .m-btn{background:#1d4ed8;color:#fff}
-.m2 .m-trust span{background:#e6edfb;color:#1d3a7a}
-.m2 .m-chat .us{background:#1d4ed8}
-@media (max-width:600px){.mock-site{padding-bottom:150px}}
-@media (max-width:1000px){.exs{grid-template-columns:minmax(0,620px);justify-content:center}.ex-sec{padding-block:72px 24px}}
 .paths-sec{background:var(--navy);padding-block:110px 40px}
 .paths{display:grid;grid-template-columns:repeat(2,minmax(0,520px));justify-content:center;gap:26px;margin-top:56px;align-items:stretch}
 .path{display:flex;flex-direction:column;gap:12px;background:var(--navy2);border:1px solid #354a70;border-radius:18px;padding:28px 28px 30px}
@@ -481,7 +444,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </a>
   <nav class="nav" aria-label="ניווט ראשי">
     <a href="#why" data-en="Why it matters for a firm">למה זה חשוב למשרד?</a>
-    <a href="#examples" data-en="Examples">דוגמאות</a>
+    <a href="#work" data-en="Examples">דוגמאות</a>
     <a href="#packages" data-en="Our packages">החבילות שלנו</a>
     <a href="#faq" data-en="FAQ">שאלות נפוצות</a>
   </nav>
@@ -532,50 +495,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><span class="tk" aria-hidden="true">✓</span><b data-en="Around-the-clock availability">זמינות מסביב לשעון</b><span data-en="A client who writes at night gets an answer at night, not the next morning.">לקוח שכותב בלילה מקבל מענה בלילה, ולא למחרת בבוקר.</span></li>
       </ul>
     </div>
-    <a class="btn dark" href="#examples" data-en="See examples">לראות דוגמאות</a>
+    <a class="btn dark" href="#work" data-en="See examples">לראות דוגמאות</a>
   </div>
   <div class="why-art"><img src="assets/hero.webp" width="1772" height="1496" alt="בעל עסק מחייך מול הטלפון, עם התראה: פנייה חדשה נקלטה, פגישה נקבעה למחר ב-10:00, וזמינות 24/7" data-en-alt="A smiling business owner looking at his phone, with a notification: new inquiry received, meeting booked for tomorrow at 10:00, available 24/7" loading="lazy"></div>
 </div></section>
 
-<section id="examples" class="ex-sec"><div class="wrap">
-  <div class="head"><h2 data-en="This is what it can look like">ככה זה יכול להיראות</h2><span class="tilt" data-en="A page that earns trust">דף שמשדר אמינות</span></div>
-  <div class="exs">
-    <figure class="ex">
-      <span class="badge" data-en="Illustrative example">דוגמה להמחשה</span>
-      <div class="mock m1" aria-hidden="true">
-        <div class="mock-bar"><i></i><i></i><i></i><span dir="ltr">www.example-law.co.il</span></div>
-        <div class="mock-site">
-          <div class="m-nav"><span data-en="Israeli &amp; Co. Law Offices">ישראלי ושות' | עורכי דין</span><small data-en="Family law and inheritance">דיני משפחה וירושה</small></div>
-          <p class="m-h" data-en="Family law, with personal and discreet guidance">דיני משפחה, בליווי אישי ודיסקרטי</p>
-          <p class="m-p" data-en="Divorce, prenuptial agreements, wills and inheritance. One clear conversation to understand where you stand.">גירושין, הסכמי ממון, צוואות וירושות. שיחה אחת ברורה כדי להבין איפה אתם עומדים.</p>
-          <span class="m-btn" data-en="Book a consultation">לתיאום פגישת ייעוץ</span>
-          <div class="m-trust"><span data-en="Personal guidance">ליווי אישי</span><span data-en="Full discretion">דיסקרטיות מלאה</span><span data-en="Answers 24/7">מענה 24/7</span></div>
-          <div class="m-chat"><b data-en="Digital secretary">מזכירה דיגיטלית</b><p class="bt" data-en="Hello, I'm the firm's digital secretary. How can I help?">שלום, אני המזכירה הדיגיטלית של המשרד. במה אפשר לעזור?</p><p class="us" data-en="I need help with a prenup">אני צריכה עזרה בהסכם ממון</p></div>
-        </div>
-      </div>
-      <figcaption><b data-en="Example 1: family law">דוגמה 1: דיני משפחה</b><span data-en="A classic, discreet look for a family law practice, with the secretary collecting details before the first meeting.">עיצוב קלאסי ודיסקרטי למשרד בדיני משפחה, והמזכירה אוספת פרטים עוד לפני הפגישה הראשונה.</span></figcaption>
-    </figure>
-    <figure class="ex">
-      <span class="badge" data-en="Illustrative example">דוגמה להמחשה</span>
-      <div class="mock m2" aria-hidden="true">
-        <div class="mock-bar"><i></i><i></i><i></i><span dir="ltr">www.example-realestate-law.co.il</span></div>
-        <div class="mock-site">
-          <div class="m-nav"><span data-en="A.B. Law Office">א.ב. משרד עורכי דין</span><small data-en="Real estate">נדל״ן ומקרקעין</small></div>
-          <p class="m-h" data-en="Buying an apartment? Check the contract before you sign.">קונים דירה? בודקים את החוזה לפני שחותמים.</p>
-          <p class="m-p" data-en="Guidance for home purchases and sales, from the first check to registering the property.">ליווי בקנייה ומכירה של דירה, מהבדיקה הראשונה ועד רישום הנכס.</p>
-          <span class="m-btn" data-en="Get a quote">לקבלת הצעת מחיר</span>
-          <div class="m-trust"><span data-en="Purchase and sale">קנייה ומכירה</span><span data-en="Property registration">רישום בטאבו</span><span data-en="Fast response">מענה מהיר</span></div>
-          <div class="m-chat"><b data-en="Digital secretary">מזכירה דיגיטלית</b><p class="bt" data-en="Hi! Buying or selling a property?">היי! קונים או מוכרים נכס?</p><p class="us" data-en="Buying, what does the guidance include?">קונים, מה כולל הליווי?</p></div>
-        </div>
-      </div>
-      <figcaption><b data-en="Example 2: real estate">דוגמה 2: נדל״ן</b><span data-en="A clean, modern page for a real estate practice, where the secretary answers the common questions and passes on serious leads.">דף נקי ומודרני למשרד נדל״ן, שבו המזכירה עונה על השאלות הנפוצות ומעבירה פניות רציניות.</span></figcaption>
-    </figure>
-  </div>
-  <p class="ex-note" data-en="These examples were made for illustration only and do not belong to a real law firm. Your page is designed from scratch for your firm.">הדוגמאות נבנו להמחשה בלבד ואינן של משרד אמיתי. הדף שלכם מעוצב מאפס בשביל המשרד שלכם.</p>
-</div></section>
-
 <section id="work" class="work-sec"><div class="wrap">
-  <div class="head"><h2 data-en="More designs, from other fields">עיצובים נוספים, מתחומים אחרים</h2><p class="pk-sub" data-en="Designs by Esti Avitan, our UX/UI designer. Every business gets its own look.">עיצובים של אסתי אביטן, מעצבת ה-UX/UI שלנו. לכל עסק שפה עיצובית משלו.</p></div>
+  <div class="head"><h2 data-en="Page design examples">דוגמאות לעיצוב דפים</h2><p class="pk-sub" data-en="Designs by Esti Avitan, our UX/UI designer. Every business gets its own look.">עיצובים של אסתי אביטן, מעצבת ה-UX/UI שלנו. לכל עסק שפה עיצובית משלו.</p></div>
   <div class="works">
     <figure class="work"><div class="work-img"><img src="assets/work/interior-design.webp" width="1000" height="1060" alt="עיצוב דף למעצבת פנים: תמונת חלל גדולה ושלבי עבודה" data-en-alt="Page design for an interior designer: large room photo and work steps" loading="lazy"></div><figcaption data-en="Interior design">עיצוב פנים</figcaption></figure>
     <figure class="work"><div class="work-img"><img src="assets/work/it-security.webp" width="1000" height="1060" alt="עיצוב דף נחיתה לשירותי מחשוב: מחשב נייד עם מגן וכרטיסי בעיות נפוצות" data-en-alt="Landing page design for IT services: a laptop with a shield and common-problem cards" loading="lazy"></div><figcaption data-en="IT services for businesses">שירותי מחשוב לעסקים</figcaption></figure>
@@ -943,7 +869,7 @@ try{ if(localStorage.getItem("athena-lang")==="en") setLang("en"); }catch(x){}
   q("#demo, .form").forEach(function(el){ el.classList.add("rv", "rv-side"); });
   q(".cmp-wrap").forEach(function(el){ el.classList.add("rv"); });
   /* staggered groups */
-  [".gives li", ".steps li", ".pkgs .pkg", ".faq details", ".exs .ex", ".paths .path", ".works .work"].forEach(function(sel){
+  [".gives li", ".steps li", ".pkgs .pkg", ".faq details", ".paths .path", ".works .work"].forEach(function(sel){
     q(sel).forEach(function(el, i){ el.classList.add("rv"); el.style.setProperty("--d", (i * 0.12) + "s"); });
   });
   /* counters */
