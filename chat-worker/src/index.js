@@ -109,6 +109,9 @@ async function saveLead(input, env, page, visitor) {
   data.append("package", PKG[input.interest] || "");
   data.append("page", ("צ'אט באתר | " + (input.summary || "") + (page ? " | " + page : "")).slice(0, 200));
   data.append("visitor", visitorId(visitor));
+  data.append("source", visitText(visitor, "source", 120));
+  data.append("keyword", visitText(visitor, "keyword", 60));
+  data.append("ad", visitText(visitor, "ad", 100));
   try {
     const r = await fetch(env.LEAD_ENDPOINT, { method: "POST", body: data });
     const d = await r.json();
@@ -117,6 +120,10 @@ async function saveLead(input, env, page, visitor) {
     console.error("lead save failed", e);
     return false;
   }
+}
+
+function visitText(v, key, max) {
+  return v && typeof v[key] === "string" ? v[key].slice(0, max) : "";
 }
 
 function visitorId(v) {
@@ -138,7 +145,8 @@ async function logChat({ question, reply, contact, visitor, page }, request, env
   put("visits", Number.isInteger(v.visits) && v.visits > 0 ? v.visits : "", 6);
   put("first", Number.isFinite(v.first) && v.first > 0 ? v.first : "", 15);
   put("pages", Array.isArray(v.pages) ? v.pages.filter((p) => typeof p === "string").slice(-8).join(", ") : "", 300);
-  put("source", typeof v.source === "string" ? v.source : "", 120);
+  put("source", visitText(v, "source", 120), 120);
+  put("keyword", visitText(v, "keyword", 60), 60);
   put("page", page, 200);
   put("city", [cf.city, cf.country].filter(Boolean).join(", "), 80);
   put("device", device, 20);

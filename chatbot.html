@@ -740,7 +740,7 @@ function sendForm(e){
   if(!name || (!phone && !email)){ setStatus(m.need, true); return; }
   var data = new URLSearchParams();
   data.append("name", name); data.append("business", el.business ? el.business.value.trim() : ""); data.append("phone", phone); data.append("email", email);
-  data.append("package", PKG[el.pkg.value] || ""); data.append("page", location.origin + location.pathname); data.append("visitor", window.Visitor ? Visitor.id() : "");
+  data.append("package", PKG[el.pkg.value] || ""); data.append("page", location.origin + location.pathname); data.append("visitor", window.Visitor ? Visitor.id() : ""); if(window.Visitor) Visitor.leadInfo(data);
   btn.disabled = true; setStatus(m.sending, false);
   fetch(LEAD_ENDPOINT, { method: "POST", body: data })
     .then(function(r){ return r.json(); })
@@ -759,7 +759,7 @@ document.getElementById("form").addEventListener("submit", sendForm);
 /* Conversion signals for Google Tag Manager: every lead and every WhatsApp / phone click is pushed to dataLayer,
    so they can be counted as conversions (events: lead_form_submit, whatsapp_click, phone_click). */
 window.dataLayer = window.dataLayer || [];
-function track(ev, extra){ try{ var o = { event: ev }; for(var k in extra) o[k] = extra[k]; window.dataLayer.push(o); }catch(x){} }
+function track(ev, extra){ try{ var o = { event: ev }; for(var k in extra) o[k] = extra[k]; window.dataLayer.push(o); if(window.Visitor) Visitor.event(ev, extra); }catch(x){} }
 document.addEventListener("click", function(e){
   var a = e.target.closest && e.target.closest("a[href]"); if(!a) return;
   var h = a.getAttribute("href") || "";
@@ -778,7 +778,7 @@ document.addEventListener("click", function(e){
     if(!name || !phone){ st.textContent = lang === "en" ? "Please fill in your name and phone." : "נא למלא שם וטלפון."; st.className = "status err"; return; }
     var data = new URLSearchParams();
     data.append("name", name); data.append("business", ""); data.append("phone", phone); data.append("email", "");
-    data.append("package", lang === "en" ? "Quick form (top of page)" : "טופס מהיר (ראש הדף)"); data.append("page", location.origin + location.pathname + "#top-form"); data.append("visitor", window.Visitor ? Visitor.id() : "");
+    data.append("package", lang === "en" ? "Quick form (top of page)" : "טופס מהיר (ראש הדף)"); data.append("page", location.origin + location.pathname + "#top-form"); data.append("visitor", window.Visitor ? Visitor.id() : ""); if(window.Visitor) Visitor.leadInfo(data);
     btn.disabled = true; st.textContent = m.sending; st.className = "status";
     fetch(LEAD_ENDPOINT, { method: "POST", body: data })
       .then(function(r){ return r.json(); })
