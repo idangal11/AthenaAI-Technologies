@@ -164,3 +164,7 @@ details p{color:var(--soft)}
 .mock-bar span{background:#fff}
 .light .tilt{transform:none}
 .why .btn.why-wa{margin-top:36px}
+
+/* chat: "this conversation is saved" line */
+.chat-note{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:#5b6478;text-align:center}
+.chat-note a{color:var(--acc)}

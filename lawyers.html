@@ -641,6 +641,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button type="button" class="chat-launch" id="chatLaunch" aria-controls="chatPop" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4V5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/></svg><span data-en="Ask the AI">שאלו את ה-AI</span></button>
 <a class="wa-float" href="https://wa.me/972524268076?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%93%D7%A3%20%D7%A0%D7%97%D7%99%D7%AA%D7%94%20%D7%9C%D7%9E%D7%A9%D7%A8%D7%93%20%D7%A2%D7%95%D7%A8%D7%9B%D7%99%20%D7%93%D7%99%D7%9F" target="_blank" rel="noopener" aria-label="דברו איתנו בוואטסאפ"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span data-en="WhatsApp">וואטסאפ</span></a>
 
+<script src="/assets/visitor.js"></script>
 <script>
 var WA = "972524268076";
 var lang = "he";
@@ -651,7 +652,7 @@ var UNUSED_TICK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 1
 var CHAT_ENDPOINT = "https://chat.athenaai-technologies.com";
 var convo = [], busy = false, leadSaved = false, chatTouched = false, activeBox = null;
 var CHAT = {
-  he: { you: "אתם", greet: "היי, אני המזכירה הדיגיטלית של AthenAI. ככה בדיוק אענה לפונים של המשרד שלכם. ספרו לי על המשרד או שאלו כל שאלה.", ph: "כתבו שאלה...", send: "שליחה", typing: "מקלידה...", hT: "הפרטים הועברו לעידן", hS: "הוא יחזור אליכם בהקדם", cta: "להשאיר פרטים בטופס", reset: "שיחה חדשה",
+  he: { you: "אתם", greet: "היי, אני המזכירה הדיגיטלית של AthenAI. ככה בדיוק אענה לפונים של המשרד שלכם. ספרו לי על המשרד או שאלו כל שאלה.", ph: "כתבו שאלה...", send: "שליחה", typing: "מקלידה...", hT: "הפרטים הועברו לעידן", hS: "הוא יחזור אליכם בהקדם", cta: "להשאיר פרטים בטופס", reset: "שיחה חדשה", note: "השיחה נשמרת ונשלחת לעידן.", priv: "פרטיות",
     err: "הצ'אט לא זמין כרגע. אפשר לכתוב לנו בוואטסאפ 052-426-8076 או להשאיר פרטים בטופס למטה.", rate: "רגע, יותר מדי הודעות בבת אחת. נסו שוב בעוד דקה.", fallback: "על זה עידן יענה לכם הכי טוב. השאירו שם וטלפון בטופס למטה או כתבו בוואטסאפ 052-426-8076.",
     qa: [
       { id: "price", q: "כמה עולה דף נחיתה למשרד?", a: "דף נחיתה עולה 2,900 ₪. דף עם צ'אטבוט AI עולה 3,900 ₪, וסוכן AI מלא 5,900 ₪. לכל מסלול יש תשלום חודשי, והמחירים לפני מע״מ. הפירוט המלא בחבילות למטה." },
@@ -659,7 +660,7 @@ var CHAT = {
       { id: "legal", q: "היא נותנת ייעוץ משפטי?", a: "לא. היא לא נותנת ייעוץ משפטי. כל שאלה משפטית מועברת אליכם יחד עם פרטי הפונה." },
       { id: "human", q: "אפשר לדבר עם אדם?", a: "בטח. השאירו שם וטלפון בטופס ועידן יחזור אליכם אישית." }
     ] },
-  en: { you: "You", greet: "Hi, I'm AthenAI's digital secretary. This is exactly how I'll answer your firm's inquiries. Tell me about your firm or ask anything.", ph: "Type a question...", send: "Send", typing: "Typing...", hT: "Your details were passed to Idan", hS: "He'll get back to you soon", cta: "Leave details in the form", reset: "New chat",
+  en: { you: "You", greet: "Hi, I'm AthenAI's digital secretary. This is exactly how I'll answer your firm's inquiries. Tell me about your firm or ask anything.", ph: "Type a question...", send: "Send", typing: "Typing...", hT: "Your details were passed to Idan", hS: "He'll get back to you soon", cta: "Leave details in the form", reset: "New chat", note: "This chat is saved and sent to Idan.", priv: "Privacy",
     err: "The chat is unavailable right now. You can WhatsApp us at 052-426-8076 or leave your details in the form below.", rate: "Too many messages at once. Please try again in a minute.", fallback: "Idan is the best person to answer that. Leave your name and phone in the form below, or WhatsApp 052-426-8076.",
     qa: [
       { id: "price", q: "How much is a page for my firm?", a: "A landing page is ₪2,900. A page with an AI chatbot is ₪3,900, and a full AI agent is ₪5,900. Each plan has a monthly fee, and prices exclude VAT. The full breakdown is in the packages below." },
@@ -682,7 +683,7 @@ function renderChat(){
     t.qa.forEach(function(x){ h+='<button type="button" class="chip" data-ask="'+x.id+'">'+esc(x.q)+'</button>'; });
     h += '</div>';
   }
-  h += '<form class="chat-form" autocomplete="off"><input class="chat-in" name="q" maxlength="1000" placeholder="'+esc(t.ph)+'" aria-label="'+esc(t.ph)+'" dir="auto"'+(busy?' disabled':'')+'><button type="submit" class="chat-send" aria-label="'+esc(t.send)+'"'+(busy?' disabled':'')+'><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>';
+  h += '<form class="chat-form" autocomplete="off"><input class="chat-in" name="q" maxlength="1000" placeholder="'+esc(t.ph)+'" aria-label="'+esc(t.ph)+'" dir="auto"'+(busy?' disabled':'')+'><button type="submit" class="chat-send" aria-label="'+esc(t.send)+'"'+(busy?' disabled':'')+'><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><p class="chat-note">'+esc(t.note)+' <a href="/privacy.html" target="_blank" rel="noopener">'+esc(t.priv)+'</a></p>';
   document.querySelectorAll(".chat-body").forEach(function(box){
     box.innerHTML = h;
     var log = box.querySelector(".chat-log"); log.scrollTop = log.scrollHeight;
@@ -700,7 +701,7 @@ function ask(text){
   convo.push({ role: "user", content: text.slice(0, 1000) });
   if(!CHAT_ENDPOINT){ convo.push({ role: "assistant", content: scripted(text) }); renderChat(); return; }
   busy = true; renderChat();
-  fetch(CHAT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: convo.slice(-24), page: location.origin + location.pathname }) })
+  fetch(CHAT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: convo.slice(-24), page: location.origin + location.pathname, visitor: window.Visitor ? Visitor.chatInfo(convo.length === 1) : null }) })
     .then(function(r){ return r.json().then(function(d){ return { status: r.status, d: d }; }); })
     .then(function(x){
       if(x.status===429) throw new Error("rate");
@@ -752,7 +753,7 @@ function sendForm(e){
   if(!name || (!phone && !email)){ setStatus(m.need, true); return; }
   var data = new URLSearchParams();
   data.append("name", name); data.append("business", el.business ? el.business.value.trim() : ""); data.append("phone", phone); data.append("email", email);
-  data.append("package", PKG[el.pkg.value] || ""); data.append("page", location.origin + location.pathname);
+  data.append("package", PKG[el.pkg.value] || ""); data.append("page", location.origin + location.pathname); data.append("visitor", window.Visitor ? Visitor.id() : "");
   btn.disabled = true; setStatus(m.sending, false);
   fetch(LEAD_ENDPOINT, { method: "POST", body: data })
     .then(function(r){ return r.json(); })
@@ -790,7 +791,7 @@ document.addEventListener("click", function(e){
     if(!name || !phone){ st.textContent = lang === "en" ? "Please fill in your name and phone." : "נא למלא שם וטלפון."; st.className = "status err"; return; }
     var data = new URLSearchParams();
     data.append("name", name); data.append("business", ""); data.append("phone", phone); data.append("email", "");
-    data.append("package", lang === "en" ? "Quick form (top of page)" : "טופס מהיר (ראש הדף)"); data.append("page", location.origin + location.pathname + "#top-form");
+    data.append("package", lang === "en" ? "Quick form (top of page)" : "טופס מהיר (ראש הדף)"); data.append("page", location.origin + location.pathname + "#top-form"); data.append("visitor", window.Visitor ? Visitor.id() : "");
     btn.disabled = true; st.textContent = m.sending; st.className = "status";
     fetch(LEAD_ENDPOINT, { method: "POST", body: data })
       .then(function(r){ return r.json(); })
