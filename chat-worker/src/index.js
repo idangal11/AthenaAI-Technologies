@@ -10,7 +10,7 @@ const MAX_TOKENS = 1024;      // reply budget (short chat answers)
 const PKG = { basic: "דף נחיתה מעוצב", chatbot: "דף נחיתה + צ'אטבוט AI", agent: "דף נחיתה + פתרון AI עסקי מתקדם", unsure: "עדיין לא בטוח/ה" };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const cors = corsHeaders(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: cors ? 204 : 403, headers: cors || {} });
     if (!cors) return json({ error: "origin" }, 403);
@@ -29,6 +29,11 @@ export default {
     if (!messages) return json({ error: "bad_messages" }, 400, cors);
     const page = typeof body.page === "string" ? body.page.slice(0, 200) : "";
 
+    // Every answered (or failed) turn is reported to the owner's sheet after the reply is sent, so it never slows the chat.
+    const question = messages[messages.length - 1].content;
+    let contact = null;
+    const report = (reply) => ctx.waitUntil(logChat({ question, reply, contact, visitor: body.visitor, page }, request, env));
+
     if (!env.ANTHROPIC_API_KEY) return json({ error: "not_configured" }, 503, cors);
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
 
@@ -46,7 +51,7 @@ export default {
           messages
         });
 
-        if (response.stop_reason === "refusal") return json({ reply: "", fallback: true }, 200, cors);
+        if (response.stop_reason === "refusal") { report(""); return json({ reply: "", fallback: true }, 200, cors); }
 
         const toolUses = response.content.filter((b) => b.type === "tool_use");
         if (response.stop_reason === "tool_use" && toolUses.length && round === 0) {
@@ -54,7 +59,7 @@ export default {
           const results = [];
           for (const use of toolUses) {
             let ok = false;
-            if (use.name === LEAD_TOOL.name) { ok = await saveLead(use.input, env, page); leadSaved = leadSaved || ok; }
+            if (use.name === LEAD_TOOL.name) { contact = use.input; ok = await saveLead(use.input, env, page, body.visitor); leadSaved = leadSaved || ok; }
             results.push({ type: "tool_result", tool_use_id: use.id, content: ok ? "saved" : "failed: ask the visitor to use WhatsApp 052-426-8076 or the form", is_error: !ok });
           }
           messages.push({ role: "user", content: results });
@@ -62,10 +67,13 @@ export default {
         }
 
         const reply = response.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+        report(reply);
         return json({ reply, lead: leadSaved }, 200, cors);
       }
+      report("");
       return json({ reply: "", lead: leadSaved, fallback: true }, 200, cors);
     } catch (err) {
+      report("");
       if (err instanceof Anthropic.RateLimitError) return json({ error: "busy" }, 503, cors);
       if (err instanceof Anthropic.AuthenticationError) { console.error("bad ANTHROPIC_API_KEY"); return json({ error: "not_configured" }, 503, cors); }
       if (err instanceof Anthropic.APIError) { console.error("claude api error", err.status, err.message); return json({ error: "upstream" }, 502, cors); }
@@ -91,7 +99,7 @@ function cleanMessages(list) {
   return out;
 }
 
-async function saveLead(input, env, page) {
+async function saveLead(input, env, page, visitor) {
   if (!env.LEAD_ENDPOINT || !input || !input.name || (!input.phone && !input.email)) return false;
   const data = new URLSearchParams();
   data.append("name", String(input.name));
@@ -100,6 +108,7 @@ async function saveLead(input, env, page) {
   data.append("email", String(input.email || ""));
   data.append("package", PKG[input.interest] || "");
   data.append("page", ("צ'אט באתר | " + (input.summary || "") + (page ? " | " + page : "")).slice(0, 200));
+  data.append("visitor", visitorId(visitor));
   try {
     const r = await fetch(env.LEAD_ENDPOINT, { method: "POST", body: data });
     const d = await r.json();
@@ -107,6 +116,44 @@ async function saveLead(input, env, page) {
   } catch (e) {
     console.error("lead save failed", e);
     return false;
+  }
+}
+
+function visitorId(v) {
+  return v && typeof v.id === "string" && /^[a-f0-9]{24}$/.test(v.id) ? v.id : "";
+}
+
+// Sends one chat turn to the Apps Script, which keeps one row per conversation and emails the owner when it ends.
+// v comes from the browser (assets/visitor.js). City and device come from the request; the IP address is not sent.
+async function logChat({ question, reply, contact, visitor, page }, request, env) {
+  const v = visitor && typeof visitor === "object" ? visitor : {};
+  if (!env.LEAD_ENDPOINT || typeof v.conversation !== "string" || !/^[a-f0-9]{24}$/.test(v.conversation)) return;
+  const c = contact || {}, cf = request.cf || {}, ua = request.headers.get("User-Agent") || "";
+  const device = /iPad|Tablet/i.test(ua) ? "טאבלט" : /Mobi|Android|iPhone/i.test(ua) ? "טלפון" : "מחשב";
+  const data = new URLSearchParams();
+  const put = (k, val, max) => data.append(k, String(val == null ? "" : val).slice(0, max));
+  put("kind", "chat", 10);
+  put("conversation", v.conversation, 24);
+  put("visitor", visitorId(v), 24);
+  put("visits", Number.isInteger(v.visits) && v.visits > 0 ? v.visits : "", 6);
+  put("first", Number.isFinite(v.first) && v.first > 0 ? v.first : "", 15);
+  put("pages", Array.isArray(v.pages) ? v.pages.filter((p) => typeof p === "string").slice(-8).join(", ") : "", 300);
+  put("source", typeof v.source === "string" ? v.source : "", 120);
+  put("page", page, 200);
+  put("city", [cf.city, cf.country].filter(Boolean).join(", "), 80);
+  put("device", device, 20);
+  // Named vname/vphone/vemail so an older Apps Script never mistakes a chat turn for a form lead.
+  put("vname", c.name, 80);
+  put("vphone", c.phone, 30);
+  put("vemail", c.email, 120);
+  put("question", question, 1000);
+  put("reply", reply, 3000);
+  try {
+    const r = await fetch(env.LEAD_ENDPOINT, { method: "POST", body: data });
+    const d = await r.json();
+    if (!d || d.ok !== true) console.error("chat log rejected", d && d.error);
+  } catch (e) {
+    console.error("chat log failed", e);
   }
 }
 
